@@ -1,0 +1,135 @@
+{
+  "sheet_name": "FM-PD-GI-22",
+  "data_start_row": 5,
+  "data_end_row": 20,
+  "note": "Mapping หัวข้อเสียงไปยังคอลัมน์ในแบบฟอร์ม Production Record-CRL Machine",
+  "meta_fields": {
+    "shift": {
+      "label": "กะ",
+      "cell": "C2",
+      "synonyms": ["กะ", "shift", "ทีม", "班组"]
+    },
+    "date_time": {
+      "label": "วันที่ เวลา",
+      "cell": "F2",
+      "synonyms": ["วันที่", "เวลา", "วันที่เวลา", "date", "time", "日期"]
+    },
+    "document_no": {
+      "label": "เลขเอกสาร",
+      "cell": "S2",
+      "synonyms": ["เลขเอกสาร", "หมายเลขเอกสาร", "ลำดับเอกสาร", "document no", "编号"]
+    },
+    "recorder": {
+      "label": "ผู้จดบันทึก",
+      "cell": "B23",
+      "synonyms": ["ผู้จดบันทึก", "คนจด", "คนบันทึก", "record by", "记录人"]
+    },
+    "reviewer": {
+      "label": "ผู้ตรวจสอบ",
+      "cell": "O23",
+      "synonyms": ["ผู้ตรวจสอบ", "คนตรวจ", "ตรวจสอบโดย", "review by", "审核"]
+    }
+  },
+  "fields": {
+    "sequence_no": {
+      "label": "ลำดับ",
+      "column": "A",
+      "synonyms": ["ลำดับ", "รายการ", "sequence", "no", "序号"]
+    },
+    "production_order": {
+      "label": "Production Order",
+      "column": "B",
+      "synonyms": ["ออเดอร์", "order", "production order", "po", "พีโอ", "ใบสั่งผลิต", "订单号"]
+    },
+    "rolling_spec": {
+      "label": "สเปกการรีด",
+      "column": "C",
+      "synonyms": ["สเปกการรีด", "สเปก", "ขนาด", "ขนาดรีด", "rolling spec", "轧制规格"]
+    },
+    "material_grade": {
+      "label": "เกรดวัตถุดิบ",
+      "column": "D",
+      "synonyms": ["เกรดวัตถุดิบ", "เกรด", "grade", "steel grade", "钢级"]
+    },
+    "exit_speed": {
+      "label": "ความเร็วออก",
+      "column": "E",
+      "synonyms": ["ความเร็วออก", "ความเร็ว", "สปีด", "speed", "exit speed", "f4 speed", "出口速度"]
+    },
+    "rolling_force_f1": {
+      "label": "แรงกลิ้ง F1",
+      "column": "F",
+      "synonyms": ["แรงกลิ้ง f1", "แรงรีด f1", "rolling force f1", "force f1", "f1 force", "轧制力 f1"]
+    },
+    "rolling_force_f2": {
+      "label": "แรงกลิ้ง F2",
+      "column": "G",
+      "synonyms": ["แรงกลิ้ง f2", "แรงรีด f2", "rolling force f2", "force f2", "f2 force", "轧制力 f2"]
+    },
+    "rolling_force_f3": {
+      "label": "แรงกลิ้ง F3",
+      "column": "H",
+      "synonyms": ["แรงกลิ้ง f3", "แรงรีด f3", "rolling force f3", "force f3", "f3 force", "轧制力 f3"]
+    },
+    "rolling_force_f4": {
+      "label": "แรงกลิ้ง F4",
+      "column": "I",
+      "synonyms": ["แรงกลิ้ง f4", "แรงรีด f4", "rolling force f4", "force f4", "f4 force", "轧制力 f4"]
+    },
+    "tension": {
+      "label": "แรงตึง",
+      "column": "J",
+      "synonyms": ["แรงตึง", "tension", "张力"]
+    },
+    "coolant_concentration": {
+      "label": "ความเข้มข้น Coolant",
+      "column": "K",
+      "synonyms": ["ความเข้มข้น", "ความเข้มข้นน้ำยา", "เปอร์เซ็นต์น้ำยา", "เปอร์เซ็นต์ coolant", "coolant concentration", "concentration", "浓度"]
+    },
+    "coolant_temperature": {
+      "label": "อุณหภูมิ Coolant",
+      "column": "L",
+      "synonyms": ["อุณหภูมิ", "อุณหภูมิน้ำยา", "อุณหภูมิ coolant", "temperature", "temp", "温度"]
+    },
+    "flying_shear_length": {
+      "label": "ความยาวตัด",
+      "column": "M",
+      "synonyms": ["ความยาวตัด", "ความยาว", "flying shear length", "shear length", "飞剪长度"]
+    },
+    "roll_change_f1": {
+      "label": "เปลี่ยนลูกรีด F1",
+      "column": "N",
+      "synonyms": ["เปลี่ยนลูกรีด f1", "ลูกรีด f1", "roll change f1", "change roll f1", "换辊 f1"]
+    },
+    "roll_change_f2": {
+      "label": "เปลี่ยนลูกรีด F2",
+      "column": "O",
+      "synonyms": ["เปลี่ยนลูกรีด f2", "ลูกรีด f2", "roll change f2", "change roll f2", "换辊 f2"]
+    },
+    "roll_change_f3": {
+      "label": "เปลี่ยนลูกรีด F3",
+      "column": "P",
+      "synonyms": ["เปลี่ยนลูกรีด f3", "ลูกรีด f3", "roll change f3", "change roll f3", "换辊 f3"]
+    },
+    "roll_change_f4": {
+      "label": "เปลี่ยนลูกรีด F4",
+      "column": "Q",
+      "synonyms": ["เปลี่ยนลูกรีด f4", "ลูกรีด f4", "roll change f4", "change roll f4", "换辊 f4"]
+    },
+    "coil_tower_shape": {
+      "label": "รูปร่างทาวเวอร์",
+      "column": "R",
+      "synonyms": ["ทาวเวอร์", "รูปร่างทาวเวอร์", "tower", "tower shape", "塔形"]
+    },
+    "coil_wave_shape": {
+      "label": "รูปร่างคลื่น",
+      "column": "S",
+      "synonyms": ["คลื่น", "รูปร่างคลื่น", "wave", "wave shape", "浪形"]
+    },
+    "remark": {
+      "label": "หมายเหตุ",
+      "column": "T",
+      "synonyms": ["หมายเหตุ", "note", "remark", "remarks", "备注"]
+    }
+  }
+}

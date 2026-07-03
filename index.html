@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Voice-to-Excel CRL Production Record</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>Voice-to-Excel CRL Production Record</h1>
+        <p>พูดหัวข้อ + รายละเอียด แล้วระบบกรอกลงไฟล์ Excel สำเนาจาก Template โดยรักษารูปแบบเดิม</p>
+      </div>
+      <div class="file-box">
+        <div>ไฟล์ปัจจุบัน</div>
+        <strong id="fileName">-</strong>
+        <a class="download" href="/download">ดาวน์โหลด Excel</a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="controls">
+        <button id="newReportBtn" class="secondary">สร้างรายงานใหม่</button>
+        <button id="micBtn" class="primary">🎤 กดพูด</button>
+        <button id="stopBtn" class="danger">หยุด</button>
+        <button id="nextBtn">รายการถัดไป</button>
+        <button id="undoBtn">ย้อนกลับ</button>
+      </div>
+
+      <div class="status-grid">
+        <div>
+          <label>ข้อความที่ระบบได้ยิน / คำสั่งที่พิมพ์</label>
+          <textarea id="transcript" placeholder="ตัวอย่าง: ความเร็วออก 120"></textarea>
+          <div class="inline">
+            <input id="manualInput" placeholder="พิมพ์คำสั่งทดสอบ เช่น ออเดอร์ 138100000104">
+            <button id="sendBtn" class="primary">ส่งคำสั่ง</button>
+          </div>
+        </div>
+        <div>
+          <label>สถานะ</label>
+          <div id="status" class="status">พร้อมใช้งาน</div>
+          <div class="current-row">แถวรายการปัจจุบัน: <strong id="currentRow">-</strong></div>
+          <div class="hint">
+            ใช้ Chrome หรือ Edge จะเหมาะกับระบบไมค์มากที่สุด<br>
+            ถ้าไมค์ไม่ทำงาน ให้พิมพ์คำสั่งในช่องด้านล่างแทนก่อน
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>ตัวอย่างคำสั่งเสียง</h2>
+      <div class="chips">
+        <button data-cmd="เริ่มแถวหนึ่ง">เริ่มแถวหนึ่ง</button>
+        <button data-cmd="ออเดอร์ 138100000104">ออเดอร์ 138100000104</button>
+        <button data-cmd="สเปก 1.20 คูณ 487">สเปก 1.20 คูณ 487</button>
+        <button data-cmd="เกรด SPHC">เกรด SPHC</button>
+        <button data-cmd="ความเร็วออก 120">ความเร็วออก 120</button>
+        <button data-cmd="แรงกลิ้ง F1 500">แรงกลิ้ง F1 500</button>
+        <button data-cmd="ความเข้มข้น 2.0">ความเข้มข้น 2.0</button>
+        <button data-cmd="อุณหภูมิ 45">อุณหภูมิ 45</button>
+        <button data-cmd="หมายเหตุ เครื่องเดินปกติ">หมายเหตุ เครื่องเดินปกติ</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Preview ข้อมูลที่กรอก</h2>
+      <div class="table-wrap">
+        <table id="previewTable">
+          <thead>
+            <tr>
+              <th>รายการ</th>
+              <th>Order</th>
+              <th>Spec</th>
+              <th>Grade</th>
+              <th>Speed</th>
+              <th>F1</th>
+              <th>F2</th>
+              <th>F3</th>
+              <th>F4</th>
+              <th>Tension</th>
+              <th>Conc.</th>
+              <th>Temp</th>
+              <th>Length</th>
+              <th>Roll F1</th>
+              <th>Roll F2</th>
+              <th>Roll F3</th>
+              <th>Roll F4</th>
+              <th>Tower</th>
+              <th>Wave</th>
+              <th>Remark</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+<script>
+const statusEl = document.getElementById('status');
+const transcriptEl = document.getElementById('transcript');
+const manualInput = document.getElementById('manualInput');
+const fileNameEl = document.getElementById('fileName');
+const currentRowEl = document.getElementById('currentRow');
+let recognition = null;
+
+function setStatus(message, ok=true) {
+  statusEl.textContent = message;
+  statusEl.className = ok ? 'status ok' : 'status bad';
+}
+
+async function sendCommand(cmd) {
+  if (!cmd || !cmd.trim()) return;
+  transcriptEl.value = cmd;
+  const res = await fetch('/api/command', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({transcript: cmd})
+  });
+  const data = await res.json();
+  setStatus(data.message || 'ไม่มีข้อความตอบกลับ', !!data.ok);
+  updateUi(data);
+}
+
+function updateUi(data) {
+  if (data.file) fileNameEl.textContent = data.file;
+  if (data.current_display_row) currentRowEl.textContent = data.current_display_row;
+  if (data.preview) renderPreview(data.preview);
+}
+
+function renderPreview(rows) {
+  const tbody = document.querySelector('#previewTable tbody');
+  tbody.innerHTML = '';
+  for (const r of rows) {
+    const tr = document.createElement('tr');
+    const fields = [
+      'display_row','production_order','rolling_spec','material_grade','exit_speed',
+      'rolling_force_f1','rolling_force_f2','rolling_force_f3','rolling_force_f4',
+      'tension','coolant_concentration','coolant_temperature','flying_shear_length',
+      'roll_change_f1','roll_change_f2','roll_change_f3','roll_change_f4',
+      'coil_tower_shape','coil_wave_shape','remark'
+    ];
+    for (const f of fields) {
+      const td = document.createElement('td');
+      td.textContent = r[f] ?? '';
+      tr.appendChild(td);
+    }
+    tbody.appendChild(tr);
+  }
+}
+
+async function loadStatus() {
+  const res = await fetch('/api/status');
+  updateUi(await res.json());
+}
+
+document.getElementById('sendBtn').addEventListener('click', () => sendCommand(manualInput.value));
+manualInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') sendCommand(manualInput.value);
+});
+
+document.getElementById('newReportBtn').addEventListener('click', async () => {
+  const res = await fetch('/api/new_report', {method: 'POST'});
+  const data = await res.json();
+  setStatus(data.message, data.ok);
+  updateUi(data);
+});
+
+document.getElementById('nextBtn').addEventListener('click', () => sendCommand('รายการถัดไป'));
+document.getElementById('undoBtn').addEventListener('click', () => sendCommand('ย้อนกลับ'));
+
+document.querySelectorAll('.chips button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    manualInput.value = btn.dataset.cmd;
+    sendCommand(btn.dataset.cmd);
+  });
+});
+
+document.getElementById('micBtn').addEventListener('click', () => {
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRecognition) {
+    setStatus('เบราว์เซอร์นี้ยังไม่รองรับ Speech Recognition ให้ใช้ Chrome/Edge หรือพิมพ์คำสั่งแทน', false);
+    return;
+  }
+  recognition = new SpeechRecognition();
+  recognition.lang = 'th-TH';
+  recognition.interimResults = false;
+  recognition.continuous = false;
+  recognition.maxAlternatives = 1;
+  recognition.onstart = () => setStatus('กำลังฟัง... พูดหัวข้อและข้อมูลได้เลย', true);
+  recognition.onerror = (event) => setStatus('ไมค์มีปัญหา: ' + event.error, false);
+  recognition.onresult = (event) => {
+    const text = event.results[0][0].transcript;
+    transcriptEl.value = text;
+    sendCommand(text);
+  };
+  recognition.onend = () => {};
+  recognition.start();
+});
+
+document.getElementById('stopBtn').addEventListener('click', () => {
+  if (recognition) recognition.stop();
+  setStatus('หยุดฟังแล้ว', true);
+});
+
+loadStatus();
+</script>
+</body>
+</html>
